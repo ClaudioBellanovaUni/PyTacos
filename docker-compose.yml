@@ -1,0 +1,25 @@
+services: # every service we need to coordinate (backend, database, etc) is listed below 
+
+  db:
+    image: mysql:8.0 # official mysql image as we don't need to build a custom one
+    container_name: mexican_restaurant_db # custom container name
+    restart: always
+    env_file: .env # to provide MySQL configuration via environment variables
+    ports:
+      - "3306:3306" # exposes port (these are default mysql ports) for external use
+    volumes:   
+      - ./database:/docker-entrypoint-initdb.d  # to initialize the db (local SQL files are executed by the MySQL entrypoint if the database is empty)
+      - mysql_data:/var/lib/mysql # this path is default mysql path for volumes (specifies where data are saved within the container)
+      
+  backend:
+    build: ./backend # this command builds the image according to dockerfile within backend local folder 
+    container_name: mexican_restaurant_backend # custom container name
+    restart: always
+    env_file: .env # to provide backend configuration via environment variables
+    depends_on: # establishes the running order
+      - db
+    ports:
+      - "8000:8000" # exposes port (must be running according to dockerfile) for external use
+
+volumes:
+  mysql_data: # this indicates persistent volume, surviving container removal unless explicitly deleted
