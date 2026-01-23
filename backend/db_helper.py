@@ -1,12 +1,19 @@
+import os
+
 import mysql.connector
 global cnx
 
 cnx = mysql.connector.connect(
-    host="XXXX",
-    user="XXXX",
-    password="XXXX",
-    database="XXXX"
+    #host="localhost",
+    #user="root",
+    #password="root",
+    #database="mexican_restaurant"
+    host=os.environ["DB_HOST"],
+    user=os.environ["MYSQL_USER"],
+    password=os.environ["MYSQL_PASSWORD"],
+    database=os.environ["MYSQL_DATABASE"]
 )
+
 
 # Function to call the MySQL stored procedure and insert an order item
 
