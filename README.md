@@ -61,6 +61,6 @@ ngrok http port_number
 2. Interact with the chatbot to explore and choose Mexican dishes.
 3. Enjoy a virtual culinary experience with Oliver!
 
-###Update
+### Update
 The backend/db_helper.py file has been updated, now database credentials are not hardcoded anymore,
-they are now loaded from enviroment variables
+they are now loaded from environment variables
